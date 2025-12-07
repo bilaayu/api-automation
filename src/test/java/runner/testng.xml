@@ -1,0 +1,22 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="API Test Suite" verbose="1" parallel="false">
+
+    <test name="Sport Activity API Tests">
+        <classes>
+            <!-- Test GET Sports -->
+            <class name="tests.api.GetSportTest"/>
+
+            <!-- Test CREATE Sport -->
+            <class name="tests.api.CreateSportTest"/>
+
+            <!-- Test UPDATE Sport -->
+            <class name="tests.api.UpdateSportTest"/>
+
+            <!-- Test DELETE Sport -->
+            <class name="tests.api.DeleteSportTest"/>
+
+            <!-- Full CRUD Test -->
+            <class name="tests.api.SportCategoryTest"/>
+        </classes>
+    </test>
+</suite>

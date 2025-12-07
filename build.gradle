@@ -1,0 +1,67 @@
+plugins {
+    id 'java'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // JUnit 5 (optional, bisa dipakai jika mau mix dengan JUnit)
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    // TestNG
+    testImplementation 'org.testng:testng:7.11.0'
+
+    // RestAssured untuk API testing
+    testImplementation 'io.rest-assured:rest-assured:5.5.6'
+
+    // JSON handling
+    implementation 'com.google.code.gson:gson:2.10.1'
+    implementation 'org.json:json:20231013'
+    testImplementation 'com.fasterxml.jackson.core:jackson-databind:2.18.0'
+
+    // Reporting
+    implementation 'com.aventstack:extentreports:5.1.1'
+
+    // Environment variables
+    implementation 'io.github.cdimascio:dotenv-java:3.0.2'
+
+    // Hamcrest untuk assertion
+    implementation 'org.hamcrest:hamcrest:2.2'
+}
+
+// Konfigurasi test
+test {
+    useTestNG() {
+        // Menggunakan file suite TestNG
+        suites 'testng.xml'
+
+        // Parallel execution (optional)
+        parallel = 'methods'
+        threadCount = 4
+
+        // Menampilkan log detail
+        listeners << 'org.uncommons.reportng.HTMLReporter'
+        listeners << 'org.uncommons.reportng.JUnitXMLReporter'
+    }
+
+    // Enable logging detail
+    testLogging {
+        events "passed", "skipped", "failed"
+        exceptionFormat "full"
+        showStandardStreams = true
+    }
+}
+
+// Optional: Java compiler settings
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
